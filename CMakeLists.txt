@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.24)
-project(CUDAXceed VERSION 0.8.0 LANGUAGES CXX)
+project(CUDAXceed VERSION 1.0.0 LANGUAGES CXX)
 
 # Portable CUDA upstream base for Qwen3.8-Flash-Next (qwen4exp).
 # Architecture forks (VoltaXceed / AmpereXceed / AdaXceed / BlackwellXceed) set -DCX_ARCH_PACK=<pack>.
@@ -104,7 +104,11 @@ set_source_files_properties(
   src/serve/openai.cpp
   src/serve/ollama.cpp
   src/serve/anthropic.cpp
+  src/serve/http_server.cpp
   src/serve/gpu_backend.cpp
+  src/dense/cli/axd_main.cpp
+  src/dense/server/protocol_adapters.cpp
+  src/dense/server/openai_server.cpp
   src/spec/vx_spec_main.cpp
   src/spec/vx_spec_gpu.cpp
   PROPERTIES COMPILE_DEFINITIONS
@@ -855,6 +859,30 @@ target_link_libraries(vx-ada-policy-fixture PRIVATE vxhost)
 add_test(NAME vx-ada-policy-fixture COMMAND vx-ada-policy-fixture)
 set_tests_properties(vx-ada-policy-fixture PROPERTIES TIMEOUT 60)
 
+add_executable(vx-blackwell-profile-fixture tests/blackwell_profile_fixture.cpp)
+target_include_directories(vx-blackwell-profile-fixture PRIVATE src)
+target_link_libraries(vx-blackwell-profile-fixture PRIVATE vxhost)
+add_test(NAME vx-blackwell-profile-fixture COMMAND vx-blackwell-profile-fixture)
+set_tests_properties(vx-blackwell-profile-fixture PROPERTIES TIMEOUT 60)
+
+add_executable(vx-tpep-cublas-fixture tests/tpep_cublas_fixture.cpp)
+target_include_directories(vx-tpep-cublas-fixture PRIVATE src)
+target_link_libraries(vx-tpep-cublas-fixture PRIVATE vxhost)
+add_test(NAME vx-tpep-cublas-fixture COMMAND vx-tpep-cublas-fixture)
+set_tests_properties(vx-tpep-cublas-fixture PROPERTIES TIMEOUT 30)
+
+add_executable(vx-wave1b-policy-fixture tests/wave1b_policy_fixture.cpp)
+target_include_directories(vx-wave1b-policy-fixture PRIVATE src)
+target_link_libraries(vx-wave1b-policy-fixture PRIVATE vxhost)
+add_test(NAME vx-wave1b-policy-fixture COMMAND vx-wave1b-policy-fixture)
+set_tests_properties(vx-wave1b-policy-fixture PROPERTIES TIMEOUT 30)
+
+add_executable(vx-wave2-policy-fixture tests/wave2_policy_fixture.cpp)
+target_include_directories(vx-wave2-policy-fixture PRIVATE src)
+target_link_libraries(vx-wave2-policy-fixture PRIVATE vxhost)
+add_test(NAME vx-wave2-policy-fixture COMMAND vx-wave2-policy-fixture)
+set_tests_properties(vx-wave2-policy-fixture PROPERTIES TIMEOUT 30)
+
 if(CX_ENABLE_MOE_MODELS AND CX_ENABLE_DS41)
   add_executable(vx-ds41-cpu-moe-fixture tests/ds41_cpu_moe_fixture.cpp)
   target_include_directories(vx-ds41-cpu-moe-fixture PRIVATE src)
@@ -918,6 +946,19 @@ if(Python3_Interpreter_FOUND)
     COMMAND ${Python3_EXECUTABLE} -I ${CMAKE_CURRENT_SOURCE_DIR}/tests/test_no_global_cuda_static.py
   )
   set_tests_properties(vx-no-global-cuda-static PROPERTIES TIMEOUT 30)
+  add_test(
+    NAME vx-audit-ptxas-spills
+    COMMAND ${Python3_EXECUTABLE} -I ${CMAKE_CURRENT_SOURCE_DIR}/tests/test_audit_ptxas_spills.py
+      --script ${CMAKE_CURRENT_SOURCE_DIR}/scripts/audit_ptxas_spills.py
+  )
+  set_tests_properties(vx-audit-ptxas-spills PROPERTIES TIMEOUT 30)
+  if(EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/tests/test_export_fork.py")
+    add_test(
+      NAME vx-export-fork-selftest
+      COMMAND ${Python3_EXECUTABLE} -I ${CMAKE_CURRENT_SOURCE_DIR}/tests/test_export_fork.py
+    )
+    set_tests_properties(vx-export-fork-selftest PROPERTIES TIMEOUT 60)
+  endif()
 endif()
 
 set_tests_properties(vx-plan-fixture PROPERTIES TIMEOUT 120)

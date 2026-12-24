@@ -1,4 +1,4 @@
-# CUDAXceed
+# AdaXceed (한국어)
 
 <p align="center">
   <a href="README.md">English</a> &nbsp;|&nbsp; <strong>한국어</strong>
@@ -11,6 +11,16 @@
   <a href="#빠른-시작"><img src="https://img.shields.io/badge/Platforms-Linux%20x64%2FARM64%20%7C%20Windows%20x64-6366F1.svg" alt="Platforms" /></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-F59E0B.svg" alt="License: MIT" /></a>
 </p>
+
+
+<!-- XCEED_V1_CONVERGENCE_START -->
+> [!NOTE]
+> **v1.0.0 생태계 통합 수렴 (`AdaXceed` · `vx`, `vx-serve`, `vx-prefill`, `vx-spec`, `vx-tier`)** — NVIDIA Ada Lovelace (`sm_89`: RTX 4060 Ti–4090, L40S, RTX 6000 Ada) 전용으로 `CUDAXceed v1.0.0` SSOT에서 동기화되었습니다.
+> - **CUDAXceed v1.0.0 SSOT**에서 `fork/profile.cmake`(`ada;ampere;portable` 팩, `VX_CUDA_ARCH=89-real`)로 1:1 동기화했습니다 (Ada MoE Vast.ai 실측 전 로컬 전용 브랜치).
+> - **Ada Phase 3 MoE 정책**(`ada_moe_policy.h`, 적응형 FP8 E4M3/128 프리필 게이트, L2 영구 스트립 플래너, Qwen4-35B / Flash-Next 125.7B / Mistral 5 Nano 95B 컨슈머 8/16/24 GB 레시피)과 **Ada-Dual-8** Dense/VLM(`NVFP4->FP8` QMMA, `AdaPair-S8`, `D=512` TC FlashPrefill)을 완비했습니다.
+> - **DeepSeek-V4.1**, **Mistral 5 듀얼 엔진**, **Gemma 4 Vision**, **Hyper Waves 1A–2**, **PR #58 `logprobs`**, `/v1/embeddings`, OpenAI/Ollama/Anthropic 멀티 프로토콜 서빙을 모두 포함합니다.
+> - Linux GCC 13.3 `-Werror` **27/27 CTest PASS**(경고 0건) 검증 완료.
+<!-- XCEED_V1_CONVERGENCE_END -->
 
 <p align="center">
   <strong>Xceed 생태계 전체의 중심축이 되는 통합 C++20/CUDA 업스트림 추론 엔진 — NVIDIA Pascal(<code>sm_61</code>)부터 Blackwell(<code>sm_121a</code>)까지 전 아키텍처와 프론티어 MoE/하이브리드 및 범용 Dense/VLM 모델을 단일 표준 <code>vx</code> 바이너리 체계로 구동합니다.</strong>

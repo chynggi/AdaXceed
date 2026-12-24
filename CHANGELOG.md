@@ -6,6 +6,24 @@ This changelog also tracks its specialized derivative fork profiles (`VoltaXceed
 
 ---
 
+## [1.0.0] - 2026-12-24 — Ecosystem Convergence Release (AdaXceed · SSOT Sync)
+
+### English
+
+- Synced 1:1 from **CUDAXceed v1.0.0 SSOT** with active `fork/profile.cmake` (`ada;ampere;portable` arch packs, `VX_CUDA_ARCH=89-real`). Local-only branch pending Ada MoE Vast.ai physical benchmarks.
+- Includes **Ada Phase 3 MoE policy** (`ada_moe_policy.h`, adaptive FP8 E4M3/128 prefill gate, L2 persistence strip planner, consumer 8/16/24 GB recipes for Qwen4-35B / Flash-Next 125.7B / Mistral 5 Nano 95B) plus full **Ada-Dual-8** Dense/VLM (`NVFP4->FP8` QMMA, `AdaPair-S8`, `D=512` TC FlashPrefill).
+- Absorbs **DeepSeek-V4.1**, **Mistral 5 Dual-Engine**, **Gemma 4 Vision**, **Hyper Waves 1A–2**, **PR #58 `logprobs`**, `/v1/embeddings`, and OpenAI/Ollama/Anthropic multi-protocol serving.
+- Verified on Linux GCC 13.3 `-Werror` (**27/27 CTest PASS**, 0 warnings).
+
+### 한국어
+
+- **CUDAXceed v1.0.0 SSOT**에서 `fork/profile.cmake`(`ada;ampere;portable` 팩, `VX_CUDA_ARCH=89-real`)로 1:1 동기화했습니다 (Ada MoE Vast.ai 실측 전 로컬 전용 브랜치).
+- **Ada Phase 3 MoE 정책**(`ada_moe_policy.h`, 적응형 FP8 E4M3/128 프리필 게이트, L2 영구 스트립 플래너, Qwen4-35B / Flash-Next 125.7B / Mistral 5 Nano 95B 컨슈머 8/16/24 GB 레시피)과 **Ada-Dual-8** Dense/VLM(`NVFP4->FP8` QMMA, `AdaPair-S8`, `D=512` TC FlashPrefill)을 완비했습니다.
+- **DeepSeek-V4.1**, **Mistral 5 듀얼 엔진**, **Gemma 4 Vision**, **Hyper Waves 1A–2**, **PR #58 `logprobs`**, `/v1/embeddings`, OpenAI/Ollama/Anthropic 멀티 프로토콜 서빙을 모두 포함합니다.
+- Linux GCC 13.3 `-Werror` **27/27 CTest PASS**(경고 0건) 검증 완료.
+
+---
+
 ## [0.8.0] - 2026-12-23 — AdaXceed (`sm_89` `Ada-Dual-8`), `head_dim=512` FlashPrefill & GPU Dense SpecInfer
 
 ### Ada Lovelace (`sm_89`) Native Pack (`Ada-Dual-8` — Zero Card-Name Hardcoding)

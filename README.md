@@ -1,4 +1,4 @@
-# CUDAXceed
+# AdaXceed
 
 <p align="center">
   <strong>English</strong> &nbsp;|&nbsp; <a href="README.ko.md">한국어</a>
@@ -11,6 +11,16 @@
   <a href="#quick-start"><img src="https://img.shields.io/badge/Platforms-Linux%20x64%2FARM64%20%7C%20Windows%20x64-6366F1.svg" alt="Platforms" /></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-F59E0B.svg" alt="License: MIT" /></a>
 </p>
+
+
+<!-- XCEED_V1_CONVERGENCE_START -->
+> [!NOTE]
+> **v1.0.0 Ecosystem Convergence (`AdaXceed` · `vx`, `vx-serve`, `vx-prefill`, `vx-spec`, `vx-tier`)** — Synced from `CUDAXceed v1.0.0` SSOT for NVIDIA Ada Lovelace (`sm_89`: RTX 4060 Ti–4090, L40S, RTX 6000 Ada).
+> - Synced 1:1 from **CUDAXceed v1.0.0 SSOT** with active `fork/profile.cmake` (`ada;ampere;portable` arch packs, `VX_CUDA_ARCH=89-real`). Local-only branch pending Ada MoE Vast.ai physical benchmarks.
+> - Includes **Ada Phase 3 MoE policy** (`ada_moe_policy.h`, adaptive FP8 E4M3/128 prefill gate, L2 persistence strip planner, consumer 8/16/24 GB recipes for Qwen4-35B / Flash-Next 125.7B / Mistral 5 Nano 95B) plus full **Ada-Dual-8** Dense/VLM (`NVFP4->FP8` QMMA, `AdaPair-S8`, `D=512` TC FlashPrefill).
+> - Absorbs **DeepSeek-V4.1**, **Mistral 5 Dual-Engine**, **Gemma 4 Vision**, **Hyper Waves 1A–2**, **PR #58 `logprobs`**, `/v1/embeddings`, and OpenAI/Ollama/Anthropic multi-protocol serving.
+> - Verified on Linux GCC 13.3 `-Werror` (**27/27 CTest PASS**, 0 warnings).
+<!-- XCEED_V1_CONVERGENCE_END -->
 
 <p align="center">
   <strong>The unified C++20/CUDA upstream inference engine for the entire Xceed ecosystem — spanning NVIDIA Pascal (<code>sm_61</code>) through Blackwell (<code>sm_121a</code>), and both Frontier MoE/Hybrid and Universal Dense/VLM models under one canonical <code>vx</code> suite.</strong>
